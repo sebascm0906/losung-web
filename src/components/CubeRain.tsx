@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
 // donde se retira, el cubo se suelta y se desvanece. De vez en cuando un cubo
 // se cae y otro nuevo vuelve a caer en su lugar.
 
-const SPEED = 0.5; // velocidad de la ola
+const SPEED = 0.18; // velocidad de la ola (más bajo = más calmado)
 const GRAVITY = 2400; // px/s²
 const NAVY: RGB = [4, 15, 34];
 const RUST: RGB = [110, 38, 22];
@@ -84,22 +84,29 @@ export function CubeRain() {
         for (let i = 0; i < cols; i++) {
           const c = cubes[j * cols + i];
           const { f } = field((i + 0.5) / cols, (j + 0.5) / rows, still ? 0 : t, aspect);
-          const want = c.mode === 2 || c.mode === 1 ? f > c.th - 0.05 : f > c.th;
+          const want = c.mode === 2 || c.mode === 1 ? f > c.th - 0.12 : f > c.th; // margen amplio: menos cubos entrando y saliendo
 
           if (still) {
             c.mode = want ? 2 : 0; c.y = 0; c.a = 1;
             continue;
           }
           if (c.mode === 0 && want && clock > c.delay) {
-            c.mode = 1; c.a = 1; c.vy = 0;
-            c.y = -(H * (0.25 + c.seed * 0.5)) * (clock < 3 ? 1.6 : 1);
+            if (clock < 3 && c.seed < 0.8) {
+              // Entrada: la mayoría aparece en su lugar; solo 1 de cada 5 cae
+              c.mode = 2; c.a = 0; c.y = 0; c.vy = 0;
+            } else {
+              c.mode = 1; c.a = 1; c.vy = 0;
+              c.y = -(H * (0.2 + c.seed * 0.35));
+            }
           } else if ((c.mode === 1 || c.mode === 2) && !want) {
             c.mode = 3; c.vy = -120 - c.seed * 120;
-          } else if (c.mode === 2 && Math.random() < 0.00035) {
+          } else if (c.mode === 2 && Math.random() < 0.00006) {
             c.mode = 3; c.vy = -200 - c.seed * 160; // se suelta y luego cae otro en su lugar
           }
 
-          if (c.mode === 1) {
+          if (c.mode === 2 && c.a < 1) {
+            c.a = Math.min(1, c.a + dt * 1.6); // aparece suave
+          } else if (c.mode === 1) {
             c.vy += GRAVITY * dt;
             c.y += c.vy * dt;
             if (c.y >= 0) {
