@@ -3,7 +3,7 @@ import { Constellation } from "@/components/Constellation";
 import { ContactForm } from "@/components/ContactForm";
 import { OSymbol, Wordmark } from "@/components/Logo";
 import { Nav } from "@/components/Nav";
-import { PixelWaves } from "@/components/PixelWaves";
+import { CubeRain } from "@/components/CubeRain";
 
 const OR = "#FF7A24";
 const NV = "#081A33";
@@ -76,7 +76,7 @@ export default function Home() {
       <Nav />
 
       <header className="hero" id="top">
-        <PixelWaves />
+        <CubeRain />
         <div className="in">
           <div className="wrap">
             <h1>
