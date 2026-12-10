@@ -1,0 +1,115 @@
+/* VOICE: directo y cercano; tres devs que hablan claro, sin jerga de agencia.
+   IDEA: la ö como sistema: anillo = el problema entendido, dos puntos = las dos mitades (pensar + construir).
+   PICTURE: la ola de píxeles naranja animada en el hero, con la zona oscura despejada para el mensaje.
+   COLOUR and TYPE: navy #081A33 / medianoche #071426 dominan, blanco y surface #F4F6F8 de apoyo, naranja #FF7A24 como acento; Manrope 800 + Inter.
+   LAYOUT: hero a pantalla completa, bandas alternas oscuras/claras, la "franja" de la marca como línea de proceso. */
+:root{--navy:#081A33;--mid:#071426;--or:#FF7A24;--or2:#ff9550;--wh:#fff;--sf:#F4F6F8;--ink:#0b1a30;--mute:#5a6678;--line:#dfe4ea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--wh);color:var(--ink);font:16px/1.6 var(--font-inter),system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3,.wm{font-family:var(--font-manrope),system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.08;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:58ch}
+
+/* wordmark */
+.wm{display:inline-flex;align-items:baseline;font-size:28px;line-height:1;color:var(--wh);text-decoration:none;letter-spacing:-.03em}
+.wm svg{width:.66em;height:.86em;margin:0 .02em;align-self:baseline;transform:translateY(.06em)}
+.wm.dark{color:var(--navy)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:10;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(7,20,38,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;gap:28px;padding:16px max(5vw,18px);max-width:1340px;margin:0 auto}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{color:#c9d3e0;text-decoration:none;font-size:15px;font-weight:500}
+.nav ul a:hover{color:var(--wh)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:10px;border:0;background:var(--or);color:var(--mid);font:700 16px var(--font-manrope),sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--or2);transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--wh);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--wh)}
+.btn.sm{min-height:42px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,920px);background:#040f22;color:var(--wh);display:flex;align-items:center;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.hero .in{position:relative;width:100%;padding:120px max(5vw,18px) 140px}
+.hero h1 span{display:block;color:#c9d3e0;font-weight:700;font-size:.52em;letter-spacing:-.01em;margin-top:.5em;line-height:1.2}
+.hero .lead{color:#b8c4d4;margin-top:22px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero .note{position:absolute;left:max(5vw,18px);bottom:28px;font-size:13px;color:#7f8ea3}
+
+/* servicios */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:56px}
+.head p{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.svc{background:var(--sf);border-radius:18px;padding:28px 26px 30px;display:flex;flex-direction:column;gap:14px}
+.svc svg{width:56px;height:56px}
+.svc p{color:var(--mute);font-size:15.5px}
+.svc ul{margin:auto 0 0;padding:14px 0 0;list-style:none;border-top:1px solid var(--line);font-size:14px;color:var(--ink);display:grid;gap:4px}
+.svc li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--or);margin-right:10px;vertical-align:2px}
+
+/* proceso */
+.proc{background:var(--navy);color:var(--wh)}
+.proc .head p{color:#b8c4d4}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.steps::before{content:"";position:absolute;top:34px;left:34px;right:34px;height:0;border-top:2px dotted rgba(255,122,36,.55)}
+.step{position:relative}
+.ring{width:68px;height:68px;border-radius:50%;border:15px solid var(--wh);background:var(--navy);margin-bottom:26px;transition:border-color .3s}
+.step:hover .ring{border-color:var(--or)}
+.step p{color:#b8c4d4;font-size:15.5px;margin-top:8px;max-width:30ch}
+.step small{display:block;margin-top:14px;font-size:13.5px;color:var(--or2);font-weight:600}
+
+/* por qué */
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
+.pat{aspect-ratio:1;border-radius:22px;background:var(--mid);position:relative;overflow:hidden}
+.pat svg{position:absolute;inset:0;width:100%;height:100%}
+.pts{display:grid;gap:26px;margin-top:34px}
+.pt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px}
+.pt i{width:22px;height:10px;margin-top:9px;background:radial-gradient(circle at 5px 5px,var(--or) 4.5px,transparent 5px),radial-gradient(circle at 17px 5px,var(--or) 4.5px,transparent 5px)}
+.pt p{color:var(--mute);margin-top:4px}
+
+/* equipo */
+.team{background:var(--sf)}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.person{background:var(--wh);border-radius:18px;padding:28px;display:flex;gap:20px;align-items:center}
+.av{flex:none;width:76px;height:76px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+.av svg{width:34px;height:44px}
+.person p{color:var(--mute);font-size:15px}
+.sample{margin-top:18px;font-size:13px;color:var(--mute)}
+
+/* contacto */
+.contact{background:var(--mid);color:var(--wh);position:relative;overflow:hidden}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.contact .lead{color:#b8c4d4;margin-top:20px}
+.dots{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+form{background:var(--navy);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:#c9d3e0}
+input,textarea,select{width:100%;font:16px var(--font-inter),sans-serif;color:var(--wh);background:var(--mid);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 14px;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+select option{color:#000}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ok{display:none;padding:14px 16px;border-radius:10px;background:rgba(255,122,36,.12);color:#ffd1b3;font-size:15px}
+.ok.show{display:block}
+
+footer{background:var(--mid);color:#7f8ea3;border-top:1px solid rgba(255,255,255,.07);padding:28px max(5vw,18px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.people{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){
+  .nav ul{display:none}.nav .btn{margin-left:auto}
+  .head,.why,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr);gap:34px}
+  .steps::before{top:34px;bottom:34px;left:33px;right:auto;border-top:0;border-left:2px dotted rgba(255,122,36,.55)}
+  .step{display:grid;grid-template-columns:68px minmax(0,1fr);gap:0 22px}.ring{margin:0;grid-row:span 3}
+  .pat{max-width:420px}
+  .hero{align-items:flex-start}.hero .in{padding-top:110px}
+}
+@media(max-width:560px){.grid,.row2{grid-template-columns:minmax(0,1fr)}.hero .note{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
