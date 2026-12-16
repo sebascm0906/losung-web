@@ -3,7 +3,8 @@ import { Constellation } from "@/components/Constellation";
 import { ContactForm } from "@/components/ContactForm";
 import { OSymbol, Wordmark } from "@/components/Logo";
 import { Nav } from "@/components/Nav";
-import { CubeRain } from "@/components/CubeRain";
+import { CubeField3D } from "@/components/CubeField3D";
+import { Motion } from "@/components/Motion";
 
 const OR = "#FF7A24";
 const NV = "#081A33";
@@ -73,26 +74,28 @@ const people = [
 export default function Home() {
   return (
     <>
+      <a className="skip" href="#top">Saltar al contenido</a>
       <Nav />
+      <Motion />
 
       <header className="hero" id="top">
-        <CubeRain />
+        <CubeField3D />
+        <div className="hero-shade" aria-hidden="true" />
         <div className="in">
           <div className="wrap">
-            <h1>
-              Software que resuelve.<span>Claridad para decidir. Software para avanzar.</span>
+            <h1 className="intro">
+              Software que resuelve.<span className="sub">Claridad para decidir. Software para avanzar.</span>
             </h1>
-            <p className="lead">
+            <p className="lead intro">
               Somos un equipo pequeño de desarrolladores. Te ayudamos a entender qué construir y lo construimos
               contigo, de la idea al software que funciona.
             </p>
-            <div className="cta">
+            <div className="cta intro">
               <a className="btn" href="#contacto">Hablemos de tu proyecto</a>
               <a className="btn ghost" href="#proceso">Cómo trabajamos</a>
             </div>
           </div>
         </div>
-        <p className="note">Consultoría y desarrollo de software</p>
       </header>
 
       <main>
