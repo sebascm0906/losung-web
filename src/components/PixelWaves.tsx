@@ -38,7 +38,7 @@ function noise(x: number, y: number, t: number) {
   );
 }
 
-// Intensidad 0..1 del campo naranja en (u,v) normalizados
+// Intensidad 0..1 del campo azul en (u,v) normalizados
 function field(u: number, v: number, t: number, aspect: number) {
   const curve =
     1.02 - 0.85 * Math.pow(u, 1.6) + 0.06 * Math.sin(u * 5.0 - t * 1.1) + 0.035 * Math.sin(u * 11.0 + t * 1.6);
@@ -93,7 +93,7 @@ export function PixelWaves() {
       for (let y = 0; y < H; y++) {
         for (let x = 0; x < W; x++) {
           const base = field(x / W, y / H, t, aspect);
-          // Bloques más grandes donde el naranja es intenso
+          // Bloques más grandes donde el color es intenso
           const s = base.f > 0.82 ? 4 : base.f > 0.6 ? 2 : 1;
           let col: RGB;
           if (s > 1) {
