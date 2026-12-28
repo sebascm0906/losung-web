@@ -1,18 +1,18 @@
 import type { ReactNode } from "react";
 import { Constellation } from "@/components/Constellation";
 import { ContactForm } from "@/components/ContactForm";
-import { OSymbol, Wordmark } from "@/components/Logo";
+import { COBALT as BL, OPaths, OSymbol, QuarterRing, SKY, Wordmark } from "@/components/Logo";
 import { Nav } from "@/components/Nav";
 import { CubeRain } from "@/components/CubeRain";
 
-const OR = "#FF7A24";
 const NV = "#081A33";
 
 // Iconos derivados de los patrones de la ö: anillo, módulos, órbita, constelación
 const icons: Record<string, ReactNode> = {
   ring: (
     <>
-      <circle cx="28" cy="32" r="14" fill="none" stroke={OR} strokeWidth="9" />
+      <path d="M28 46A14 14 0 1 1 42 32" fill="none" stroke={NV} strokeWidth="9" />
+      <path d="M45 35A14 14 0 0 1 31 49" fill="none" stroke={BL} strokeWidth="9" />
       <circle cx="19" cy="8" r="5" fill={NV} />
       <circle cx="37" cy="8" r="5" fill={NV} />
     </>
@@ -20,7 +20,7 @@ const icons: Record<string, ReactNode> = {
   mod: (
     <>
       <path d="M4 4h24v24A24 24 0 0 1 4 4z" fill={NV} />
-      <path d="M52 28H28V4a24 24 0 0 1 24 24z" fill={OR} />
+      <path d="M52 28H28V4a24 24 0 0 1 24 24z" fill={BL} />
       <circle cx="16" cy="40" r="9" fill="none" stroke={NV} strokeWidth="6" />
       <path d="M28 52a24 24 0 0 1 24-24v24z" fill={NV} />
     </>
@@ -28,8 +28,8 @@ const icons: Record<string, ReactNode> = {
   orbit: (
     <>
       <circle cx="28" cy="28" r="22" fill="none" stroke={NV} strokeWidth="2.5" />
-      <circle cx="44" cy="13" r="5" fill={OR} />
-      <circle cx="50" cy="22" r="5" fill={OR} />
+      <circle cx="44" cy="13" r="5" fill={BL} />
+      <circle cx="50" cy="22" r="5" fill={BL} />
     </>
   ),
   dots: (
@@ -37,8 +37,8 @@ const icons: Record<string, ReactNode> = {
       <g fill={NV}>
         {[10, 21, 35, 46].flatMap((x) => [12, 44].map((y) => <circle key={`${x}-${y}`} cx={x} cy={y} r="4" />))}
       </g>
-      <circle cx="22" cy="28" r="5" fill={OR} />
-      <circle cx="34" cy="28" r="5" fill={OR} />
+      <circle cx="22" cy="28" r="5" fill={BL} />
+      <circle cx="34" cy="28" r="5" fill={BL} />
     </>
   ),
 };
@@ -127,9 +127,9 @@ export default function Home() {
               </p>
             </div>
             <div className="steps">
-              {steps.map((s) => (
+              {steps.map((s, i) => (
                 <div className="step" key={s.t}>
-                  <div className="ring" />
+                  <QuarterRing filled={i + 1} />
                   <h3>{s.t}</h3>
                   <p>{s.d}</p>
                   <small>{s.o}</small>
@@ -143,11 +143,11 @@ export default function Home() {
           <div className="wrap why">
             <div className="pat" aria-hidden="true">
               <svg viewBox="0 0 400 400">
-                <circle cx="290" cy="300" r="250" fill="none" stroke="#2a4a7a" strokeWidth="2" />
-                <circle cx="290" cy="300" r="190" fill="none" stroke="#2a4a7a" strokeWidth="2" />
-                <circle cx="290" cy="300" r="95" fill="none" stroke={OR} strokeWidth="64" />
-                <circle cx="232" cy="140" r="36" fill={OR} />
-                <circle cx="330" cy="140" r="36" fill={OR} />
+                <circle cx="191" cy="243" r="215" fill="none" stroke="#2a4a7a" strokeWidth="2" />
+                <circle cx="191" cy="243" r="165" fill="none" stroke="#2a4a7a" strokeWidth="2" />
+                <g transform="translate(76 128) scale(2.3)">
+                  <OPaths ring="#fff" piece={SKY} />
+                </g>
               </svg>
             </div>
             <div>

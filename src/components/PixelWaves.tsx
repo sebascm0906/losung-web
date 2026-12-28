@@ -9,9 +9,9 @@ const CELL = 6; // tamaño en px de cada "pixel" pequeño
 const SPEED = 0.35; // velocidad de las olas
 const NAVY = [4, 15, 34];
 const BLUE = [22, 38, 72]; // cuadritos azulados en la zona oscura
-const RUST = [110, 38, 22]; // transición
-const ORANGE = [255, 98, 12];
-const HOT = [255, 128, 40]; // crestas brillantes
+const DEEP = [18, 48, 116]; // transición
+const COBALT = [38, 98, 255];
+const HOT = [226, 235, 250]; // crestas brillantes
 
 // Matriz Bayer 4x4 para el tramado (dithering)
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
@@ -53,7 +53,7 @@ function field(u: number, v: number, t: number, aspect: number) {
 }
 
 function colorFor(f: number, ridge: number, jitter: number): RGB {
-  let c = f < 0.5 ? mix(NAVY, RUST, f / 0.5) : mix(RUST, ORANGE, (f - 0.5) / 0.5);
+  let c = f < 0.5 ? mix(NAVY, DEEP, f / 0.5) : mix(DEEP, COBALT, (f - 0.5) / 0.5);
   if (ridge > 0.2) c = mix(c, HOT, Math.min(1, ridge - 0.2) * 0.6);
   const j = 1 + jitter * 0.12;
   return [c[0] * j, c[1] * j, c[2] * j];

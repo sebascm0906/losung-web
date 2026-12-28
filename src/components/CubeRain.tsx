@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-// Fondo del hero: cubos 3D que caen y se apilan formando la ola naranja.
+// Fondo del hero: cubos 3D que caen y se apilan formando la ola azul, con crestas casi blancas.
 // La ola usa el mismo campo que olas-pixel.html; donde la ola llega, cae un cubo;
 // donde se retira, el cubo se suelta y se desvanece. De vez en cuando un cubo
 // se cae y otro nuevo vuelve a caer en su lugar.
@@ -10,9 +10,9 @@ import { useEffect, useRef } from "react";
 const SPEED = 0.18; // velocidad de la ola (más bajo = más calmado)
 const GRAVITY = 2400; // px/s²
 const NAVY: RGB = [4, 15, 34];
-const RUST: RGB = [110, 38, 22];
-const ORANGE: RGB = [255, 98, 12];
-const HOT: RGB = [255, 150, 70];
+const DEEP: RGB = [18, 48, 116];
+const COBALT: RGB = [38, 98, 255];
+const FOAM: RGB = [226, 235, 250];
 
 type RGB = [number, number, number];
 type Cube = { th: number; seed: number; on: boolean; y: number; vy: number; a: number; mode: 0 | 1 | 2 | 3; delay: number };
@@ -141,13 +141,13 @@ export function CubeRain() {
           const y0 = j * S + (S - s) / 2 + d / 2 + c.y;
           if (y0 > H + S || y0 + s < -S) continue;
 
-          let col = k < 0.5 ? mix(mix(NAVY, RUST, 0.6), RUST, k / 0.5) : mix(RUST, ORANGE, (k - 0.5) / 0.5);
-          if (ridge > 0.25) col = mix(col, HOT, Math.min(1, ridge - 0.25) * 0.5);
+          let col = k < 0.5 ? mix(mix(NAVY, DEEP, 0.6), DEEP, k / 0.5) : mix(DEEP, COBALT, (k - 0.5) / 0.5);
+          if (ridge > 0.25) col = mix(col, FOAM, Math.min(1, ridge - 0.25) * 1.1);
           const j1 = 1 + (c.seed - 0.5) * 0.14;
 
           ctx.globalAlpha = Math.max(0, Math.min(1, c.a));
           // cara superior
-          ctx.fillStyle = rgb(mix(col, HOT, 0.35), j1 * 1.08);
+          ctx.fillStyle = rgb(mix(col, FOAM, 0.35), j1 * 1.08);
           ctx.beginPath();
           ctx.moveTo(x0, y0);
           ctx.lineTo(x0 + d, y0 - d);

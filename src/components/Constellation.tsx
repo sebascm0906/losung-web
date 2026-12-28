@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Patrón "Constelación": pares de puntos, algunos en naranja.
+// Patrón "Constelación": pares de puntos, algunos en azul claro.
 export function Constellation() {
   const ref = useRef<SVGSVGElement>(null);
   const [dots, setDots] = useState<{ x: number; y: number; c: string }[]>([]);
@@ -17,7 +17,7 @@ export function Constellation() {
       for (let y = g / 2; y < H; y += g)
         for (let x = g / 2; x < W; x += g) {
           const k = (Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
-          out.push({ x, y, c: Math.abs(k) < 0.1 ? "#FF7A24" : "#1c3358" });
+          out.push({ x, y, c: Math.abs(k) < 0.1 ? "#5B8DFF" : "#1c3358" });
         }
       setDots(out);
     });
