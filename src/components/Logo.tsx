@@ -1,6 +1,7 @@
 import { LETTERS, WORDMARK_VIEWBOX } from "./wordmark";
 
 // Logo "Pieza": al anillo de la ö le falta un cuarto y la pieza azul lo completa.
+// La diéresis va del mismo color que la pieza.
 // Geometría en unidades de anillo = 100. Azul: #1F5BFF sobre claro, #5B8DFF sobre oscuro.
 export const COBALT = "#1F5BFF";
 export const SKY = "#5B8DFF";
@@ -10,8 +11,8 @@ export function OPaths({ ring, piece }: { ring: string; piece: string }) {
     <>
       <path d="M50 87.5A37.5 37.5 0 1 1 87.5 50" fill="none" stroke={ring} strokeWidth="25" />
       <path d="M95 57.5A37.5 37.5 0 0 1 57.5 95" fill="none" stroke={piece} strokeWidth="25" />
-      <circle cx="25" cy="-25" r="13" fill={ring} />
-      <circle cx="75" cy="-25" r="13" fill={ring} />
+      <circle cx="25" cy="-25" r="13" fill={piece} />
+      <circle cx="75" cy="-25" r="13" fill={piece} />
     </>
   );
 }
