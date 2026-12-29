@@ -3,7 +3,7 @@ import { Constellation } from "@/components/Constellation";
 import { ContactForm } from "@/components/ContactForm";
 import { COBALT as BL, OPaths, OSymbol, QuarterRing, SKY, Wordmark } from "@/components/Logo";
 import { Nav } from "@/components/Nav";
-import { CubeField3D } from "@/components/CubeField3D";
+import { CubeRain } from "@/components/CubeRain";
 import { Motion } from "@/components/Motion";
 
 const NV = "#081A33";
@@ -79,7 +79,7 @@ export default function Home() {
       <Motion />
 
       <header className="hero" id="top">
-        <CubeField3D />
+        <CubeRain />
         <div className="hero-shade" aria-hidden="true" />
         <div className="in">
           <div className="wrap">

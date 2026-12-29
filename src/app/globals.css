@@ -119,7 +119,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justif
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 /* ===== Capa de movimiento (propuesta) =====
-   Sobria a propósito: el único momento con presencia es la pila de cubos del hero.
+   Sobria a propósito: el único momento con presencia son los cubos del hero.
    Aquí solo queda la entrada del texto del hero, la línea del proceso y el foco del formulario. */
 :root{--ease-out:cubic-bezier(.16,1,.3,1)}
 
